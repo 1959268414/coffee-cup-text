@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""One line: what an empty coffee cup would text you at 3 PM."""
+"""An empty coffee cup on the desk, waiting to be filled."""
 import os
 
-# The cup has been empty since 10:14; everything since was just vibes.
-line = (
-    "Hey. I'm empty. I've been empty since 10:14. "
-    "Everything you've done since then was just vibes."
-)
-
+# The cup is still empty, and it has been waiting a while.
+# This string is the text an empty coffee cup would send at 3 PM.
+message = "It's 3 PM. I've been empty since before your last meeting. You've refilled the plant twice. Twice. Please. I'll even let you drink first."
+# The mug writes where the human will look.
 out_dir = "/output"
+# The empty cup creates the place it writes to.
 os.makedirs(out_dir, exist_ok=True)
+# The cup writes to the text file entry.txt.
 path = os.path.join(out_dir, "entry.txt")
-with open(path, "w", encoding="utf-8") as f:
-    f.write(line + "\n")
-
-print(line)
+# The cup writes its 3 PM message here.
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write(message)
+    handle.write("\n")
+print(message)
+print("sent")
